@@ -263,6 +263,31 @@ ipcMain.handle('loginUser', async (event, dados) => {
 
 });
 
+// ==================================================
+// VERIFICAR SESSÃO AUTENTICADA
+// ==================================================
+
+ipcMain.handle('obterSessaoAtual', (event) => {
+
+    const usuario = sessoesAutenticadas.get(event.sender.id);
+
+    if (!usuario) {
+        return {
+            autenticado: false
+        };
+    }
+
+    return {
+        autenticado: true,
+        usuario: {
+            nome: usuario.nome,
+            email: usuario.email,
+            tipo: usuario.tipo
+        }
+    };
+
+});
+
 
  // ==================================================
  // CADASTRO DE USUÁRIO
@@ -717,6 +742,15 @@ ipcMain.handle('getTurmas', async () => {
         return await relatorioAlunos.getTurmas();
     } catch (erro) {
         console.error('Erro ao buscar turmas:', erro);
+        throw erro;
+    }
+});
+
+ipcMain.handle('getAlunosPorTurma', async (_event, idTurma) => {
+    try {
+        return await relatorioAlunos.getAlunosPorTurma(idTurma);
+    } catch (erro) {
+        console.error('Erro ao buscar alunos por turma:', erro);
         throw erro;
     }
 });
