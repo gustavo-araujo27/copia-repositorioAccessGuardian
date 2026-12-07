@@ -1,0 +1,91 @@
+#include <SPI.h>
+#include <MFRC522.h>
+#include <Servo.h>
+
+#define SS_PIN 10
+#define RST_PIN 9
+#define SERVO_PIN 6
+
+MFRC522 rfid(SS_PIN, RST_PIN);
+Servo catraca;
+String comandoRecebido;
+
+void fecharCatraca() {
+  catraca.write(0);
+  Serial.println("CATRACA_FECHADA");
+}
+
+void executarComandoDoSistema() {
+  // Aguarda a decisão do segurança enviada pelo Electron.
+  unsigned long inicio = millis();
+  comandoRecebido = "";
+
+  while (millis() - inicio < 60000) {
+    while (Serial.available() > 0) {
+      char caractere = Serial.read();
+      if (caractere == '\n' || caractere == '\r') {
+        comandoRecebido.trim();
+        if (comandoRecebido.length() > 0) break;
+      } else {
+        comandoRecebido += caractere;
+      }
+    }
+
+    if (comandoRecebido == "ABRIR") {
+      Serial.println("ACESSO_AUTORIZADO");
+      catraca.write(90);
+      Serial.println("CATRACA_ABERTA");
+      delay(3000);
+      fecharCatraca();
+      return;
+    }
+
+    if (comandoRecebido == "NEGADO") {
+      Serial.println("ACESSO_NEGADO");
+      fecharCatraca();
+      return;
+    }
+  }
+
+  // Falha segura: se o segurança não decidir em 60 segundos, não abre a catraca.
+  Serial.println("ACESSO_NEGADO");
+  fecharCatraca();
+}
+
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  rfid.PCD_Init();
+
+  catraca.attach(SERVO_PIN);
+  fecharCatraca();
+
+  byte versao = rfid.PCD_ReadRegister(rfid.VersionReg);
+  Serial.print("Versao RC522: 0x");
+  Serial.println(versao, HEX);
+  if (versao == 0x00 || versao == 0xFF) {
+    Serial.println("ERRO: RC522 NAO DETECTADO");
+  } else {
+    Serial.println("RC522 DETECTADO");
+  }
+  Serial.println("Leitor RFID pronto. Aproxime um cartao.");
+}
+
+void loop() {
+  if (!rfid.PICC_IsNewCardPresent()) return;
+  if (!rfid.PICC_ReadCardSerial()) return;
+
+  Serial.print("UID:");
+  for (byte i = 0; i < rfid.uid.size; i++) {
+    if (rfid.uid.uidByte[i] < 0x10) Serial.print("0");
+    Serial.print(rfid.uid.uidByte[i], HEX);
+  }
+  Serial.println();
+
+  rfid.PICC_HaltA();
+  rfid.PCD_StopCrypto1();
+
+  // O Arduino não decide sozinho: aguarda o banco autorizar.
+  executarComandoDoSistema();
+  delay(700);
+}

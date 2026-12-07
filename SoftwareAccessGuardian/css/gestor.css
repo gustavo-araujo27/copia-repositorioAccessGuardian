@@ -1,0 +1,710 @@
+/* Reset simples e estilização geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #1a428a; /* Azul principal do fundo */
+    display: flex;
+   
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container Principal */
+.main-content {
+    background-color: #174493;
+    flex: 1;
+    min-width: 0;
+    padding-bottom: 100px;
+}
+#modalTurma {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.6);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+#modalTurma.ativo {
+    display: flex;
+}
+
+.conteudoModalTurma {
+    width: 650px;
+    height: 420px;
+
+    background-color: white;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.cabecalhoModal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+#fecharModalTurma {
+    border: none;
+    background: none;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.divisaoModal {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    height: 320px;
+}
+
+.ladoAlunos,
+.ladoHorario {
+    padding: 15px;
+    text-align: center;
+}
+
+.imgAlunos{
+    height: 180px;
+    width: min-content;
+}
+
+.ladoAlunos {
+    border-right: 1px solid #ccc;
+}
+
+.ladoAlunos h2,
+.ladoHorario h2 {
+    margin-bottom: 20px;
+}
+
+.ladoAlunos button,
+.ladoHorario button {
+    background-color: #d86d23;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    padding: 10px 20px;
+
+    cursor: pointer;
+}
+
+#listaAlunosTurma,
+#informacoesHorario {
+    margin-top: 20px;
+
+    max-height: 210px;
+    overflow-y: auto;
+
+    text-align: left;
+}
+
+#modalAlunosTurma {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+#modalAlunosTurma.ativo {
+    display: flex;
+}
+
+.conteudoModalAlunos {
+    width: 500px;
+    max-height: 500px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+#listaAlunosModal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.alunoModal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.imgAluno{
+    padding: 10px;
+    gap: 20px;
+    align-items: center;
+
+}
+
+.box_1 {
+    height: 600px;
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 20px;
+    position: relative;
+    margin: 0 auto;
+    margin-top: 7.5%;
+    align-self: center;
+}
+.img h2{
+    text-align: center;
+}
+/* --- CATALOGO DE TURMAS(Lado direito) --- */
+.box_turma {
+    grid-column: 2;
+    grid-row: 1;
+
+    background-color: #ffffff;
+    border-radius: 4px;
+    padding: 20px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    gap: 10px;
+}
+
+.turma h2 {
+    font-size: 18px;
+    color: #222222;
+}
+
+.turma {
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 8px;
+    padding: 12px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+
+.turma .img {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.turma .img img {
+    width: 100%;
+    max-width: 100px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* --- BOTAO DE CADASTRAR ALUNO --- */
+.button_ln {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ln_aluno {
+    width: 100%;
+    padding: 12px;
+    background-color: #d86d23; /* Laranja dos botões */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.ln_aluno:hover {
+    background-color: #be5a1a;
+}
+
+/* --- LISTA DE ALUNOS (Lado esquerdo) --- */
+.box_lista_de_alunos {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    background-color: #ffffff;
+    border-radius: 4px;
+    padding: 15px 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+
+    height:100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+
+.cabecalho_relatorio {
+    width: 100%;
+    flex-shrink: 0;
+    padding-bottom: 12px;
+}
+
+#listaAlunos {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 8px;
+
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#infromacoesModal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    border-bottom: 2px solid #000000;
+}
+
+.conteudoModal {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 450px;
+    max-width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #333;
+}
+
+#infromacoesModal.ativo{
+    display: flex;
+}
+
+
+#infromacoesModal p {
+
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+
+#infromacoesModal strong {
+
+    display: inline-block;
+
+    min-width: 75px;
+}
+
+#btnFecharModal{
+    background-color: #d86d23;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+
+}
+
+.botaoAluno{
+    background-color: #d86d23;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+#btnFecharModal:hover {
+    background-color: #be5a1a;
+}
+
+
+.aluno {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+
+.texto_certo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+    
+
+.texto_certo p {
+    margin: 0;
+}
+
+.alunoExibir {
+    background-color: #d86d23;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+
+}
+
+#alunoExibir:hover {
+    background-color: #be5a1a;
+}
+
+hr{
+    width: 100%;
+}
+
+
+/* Estilização para o ícone da Access Guardian (Canto Superior Direito) */
+.icon {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 12.5%;
+    height: 12.5%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    z-index: 10;
+}
+
+.icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Ícone de Configuração (Canto Superior Esquerdo) */
+.icon_config {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 11%;
+    height: 11%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.icon_config img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.settings-main {
+    background-color: transparent;
+    border: none;
+}
+
+.main-content {
+    background-color: #174493;
+    flex: 1;
+    padding-bottom: 100px;
+}
+
+.settings-main {
+    margin-left: 5px;
+    margin-top: 5px;
+    width: fit-content;
+    cursor: pointer;
+    position: absolute;
+}
+
+.logo-header {
+    position: absolute;
+    height: 80px;
+    width: 80px;
+    right: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.content-page {
+    height: auto;
+    min-height: 500px;
+    width: auto;
+    min-width: 800px;
+    justify-self: center;
+    background-color: #F7FAFF;
+    display: flex;
+    border-radius: 10px;
+    margin-top: 10vw;
+}
+
+.bloco1-content-page {
+    display: block;
+    height: auto;
+    width: fit-content;
+    min-width: 420px;
+    justify-items: center;
+    padding-top: 40px;
+}
+
+.txt-bemVindo-content-page {
+    font-size: 23px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    color: #222222;
+}
+
+.txt-introdutivo-content-page {
+    text-align: justify;
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 300px;
+    font-size: 13px;
+    color: #222222;
+}
+
+.logo-content-page {
+    display: flex;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto;
+}
+
+.bloco2-content-page {
+    border-left: 1px solid black;
+    display: block;
+    height: auto;
+    width: fit-content;
+    min-width: 420px;
+    justify-items: center;
+    align-items: center;
+    padding-top: 120px;
+}
+
+.form-login-content-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.title-login-content-page {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.input-email-content-page {
+    width: 350px;
+    height: 38px;
+    border: 1px solid #222222;
+    padding-left: 10px;
+    margin-top: 68px;
+}
+
+.input-senha-content-page {
+    width: 350px;
+    height: 38px;
+    border: 1px solid #222222;
+    padding-left: 10px;
+    margin-top: 30px;
+}
+
+.input-email-content-page:focus,
+.input-senha-content-page:focus {
+    outline: 1px solid #222222;
+}
+
+.txt-esqueceuSenha-content-page {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #222222;
+    padding-left: 12px;
+    padding-top: 10px;
+}
+
+.txt-esqueceuSenha-content-page a {
+    color: #222222;
+    text-decoration: none;
+}
+
+.btn-login-content-page {
+    width: 280px;
+    margin: 0 auto;
+    height: 40px;
+    background-color: #DE7820;
+    border: none;
+    border-radius: 5px;
+    color: #F7FAFF;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 40px;
+    cursor: pointer;
+}
+
+.txt-cadastrase-content-page {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #222222;
+    padding-left: 38px;
+    padding-top: 10px;
+}
+
+.txt-cadastrase-content-page a {
+    color: #222222;
+    text-decoration: none;
+}
+.campoConfig {
+    display: none;
+    position: absolute;
+    background-color: #FFFFFF;
+    font-family: Hind Mysuru, sans-serif;
+    height: 300px;
+    margin-left: 10px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: .5s ease-in-out; 
+}
+.campoConfig ul{
+    list-style: none;
+}
+.itemTextConfig, .textModoIluminacao, .textAcessibilidade{
+    color: #000000;
+
+}
+.itemTextConfig, .textModoIluminacao{
+    margin-bottom: 10px;
+}
+.textAcessibilidade{
+    margin-top: 10px;
+}
+.itemModoIluminacao, .itemConfig1, .itemConfig2, .itemConfig3, .itemConfig4 {
+    background-color: #DE7820;
+    color: #FFFFFF;
+}
+.itemConfig1, .itemConfig2, .itemConfig3, .itemConfig4{
+    height: 30px;
+    margin-top: 10px;
+    border-radius: 5px;
+    align-content: center;
+    padding-left: 5px;
+}
+.ativo {
+    display: block;
+    transition: .5s ease-in-out;    
+}
+.btnFecharMenu {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #222222;
+}
+.itemModoIluminacao {
+    border-radius: 5px;
+}
+.itemModoIluminacao select {
+    width: 100%;
+    height: 30px;
+    background-color: #DE7820;
+    color: #FFFFFF;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #DE7820;
+}
+.itemModoIluminacao select:focus {
+    outline: none;
+}
+.btnFecharMenu:hover {
+    color: #DE7820;
+}
+#resultadoLogin {
+    position: absolute;
+    margin-top: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #030303;
+}
+
+#totalAlunos{
+    font-style: bold;
+}

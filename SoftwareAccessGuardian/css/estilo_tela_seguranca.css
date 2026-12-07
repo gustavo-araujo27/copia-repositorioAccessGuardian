@@ -1,0 +1,782 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #1a428a;
+    display: flex;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+/* CONTAINER */
+
+.box_1 {
+    margin-top: 12.5%;
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: auto;
+    height: fit-content;
+    display: grid;
+    align-self: center;
+    grid-template-columns: 350px 1fr;
+    grid-template-rows:auto auto;
+    gap: 20px;
+    position: relative;
+}
+
+
+/* ALUNO */
+
+.box_aluno {
+
+    background-color: white;
+
+    border-radius: 8px;
+
+    padding: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    box-shadow:
+        0 4px 10px
+        rgba(0,0,0,0.25);
+}
+
+
+.box_aluno .img {
+
+    width: 100%;
+
+    height: 180px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    border-bottom:
+        1px solid #ccc;
+
+    padding-bottom: 15px;
+}
+
+
+.box_aluno .img img {
+
+    max-height: 100%;
+
+    max-width: 100%;
+
+    object-fit: contain;
+}
+
+
+/* INFORMAÇÕES */
+
+.infromacoes_aluno {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    font-size: 15px;
+
+    color: #333;
+}
+
+
+.infromacoes_aluno p {
+
+    padding-bottom: 8px;
+
+    border-bottom:
+        1px solid #ddd;
+}
+
+
+.infromacoes_aluno strong {
+
+    display: inline-block;
+
+    min-width: 75px;
+}
+
+
+/* STATUS */
+
+.status {
+
+    font-weight: bold;
+
+    padding: 4px 8px;
+
+    border-radius: 4px;
+}
+
+
+.aguardando {
+    color: #555;
+}
+
+
+.autorizado {
+
+    color: #16803c;
+
+    background-color: #dff5e7;
+}
+
+
+.negado {
+
+    color: #a71919;
+
+    background-color: #ffe1e1;
+}
+
+
+.aberta {
+
+    color: #16803c;
+
+    background-color: #dff5e7;
+}
+
+
+.fechada {
+
+    color: #d10000;
+
+    background-color: #eee;
+}
+
+
+.erro {
+
+    color: #a71919;
+
+    background-color: #ffe1e1;
+}
+
+
+/* BOTÕES */
+
+.button_ln {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.ln_aluno {
+
+    width: 100%;
+
+    padding: 12px;
+
+    background-color: #d86d23;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 6px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+
+.ln_aluno:disabled {
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+
+/* PAINEL DIREITO */
+
+.box_lista_de_alunos {
+
+    grid-column: 2;
+
+    grid-row: 1 / span 2;
+
+    background-color: white;
+
+    border-radius: 8px;
+
+    padding: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 25px;
+
+    box-shadow:
+        0 4px 10px
+        rgba(0,0,0,0.25);
+}
+
+
+.box_lista_de_alunos > div {
+
+    padding-bottom: 20px;
+
+    border-bottom:
+        1px solid #ddd;
+}
+
+
+.box_lista_de_alunos h2 {
+
+    font-size: 18px;
+
+    margin-bottom: 10px;
+
+    color: #333;
+}
+
+
+.box_lista_de_alunos p {
+
+    color: #555;
+
+    margin-top: 7px;
+}
+
+
+/* ESTADO DA CATRACA */
+
+#catracaVisual {
+
+    display: inline-block;
+
+    padding: 12px 25px;
+
+    border-radius: 6px;
+
+    font-weight: bold;
+
+    font-size: 18px;
+}
+
+
+.catraca-aberta {
+
+    background-color: #dff5e7;
+
+    color: #16803c;
+}
+
+
+.catraca-fechada {
+
+    background-color: #eee;
+
+    color: #555;
+}
+
+
+/* CONEXÃO */
+
+#statusArduino {
+
+    font-weight: bold;
+
+    color: #16803c;
+}
+
+
+/* LOGO */
+
+.icon {
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 25px;
+
+    width: 10%;
+
+    height: 10%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 10;
+}
+
+
+.icon img {
+
+    width: 90%;
+
+    height: 90%;
+
+    object-fit: contain;
+}
+
+
+/* CONFIGURAÇÃO */
+
+.icon_config {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    width: 10%;
+
+    height: 10%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    cursor: pointer;
+
+    z-index: 10;
+}
+
+
+.icon_config img {
+
+    width: 90%;
+
+    height: 90%;
+
+    object-fit: contain;
+}
+
+
+/* RESPONSIVO */
+
+@media (max-width: 800px) {
+
+    .box_1 {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .box_lista_de_alunos {
+
+        grid-column: 1;
+
+        grid-row: auto;
+
+    }
+
+}
+
+
+.settings-main {
+    background-color: transparent;
+    border: none;
+}
+
+.main-content {
+    background-color: #174493;
+    flex: 1;
+    padding-bottom: 100px;
+}
+
+.settings-main {
+    margin-left: 5px;
+    margin-top: 5px;
+    width: fit-content;
+    cursor: pointer;
+    position: absolute;
+}
+
+.logo-header {
+    position: absolute;
+    height: 80px;
+    width: 80px;
+    right: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.content-page {
+    height: auto;
+    min-height: 500px;
+    width: auto;
+    min-width: 800px;
+    justify-self: center;
+    background-color: #F7FAFF;
+    display: flex;
+    border-radius: 10px;
+    margin-top: 10vw;
+}
+
+.bloco1-content-page {
+    display: block;
+    height: auto;
+    width: fit-content;
+    min-width: 420px;
+    justify-items: center;
+    padding-top: 40px;
+}
+
+.txt-bemVindo-content-page {
+    font-size: 23px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    color: #222222;
+}
+
+.txt-introdutivo-content-page {
+    text-align: justify;
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 300px;
+    font-size: 13px;
+    color: #222222;
+}
+
+.logo-content-page {
+    display: flex;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto;
+}
+
+.bloco2-content-page {
+    border-left: 1px solid black;
+    display: block;
+    height: auto;
+    width: fit-content;
+    min-width: 420px;
+    justify-items: center;
+    align-items: center;
+    padding-top: 120px;
+}
+
+.form-login-content-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.title-login-content-page {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: #222222;
+}
+
+.input-email-content-page {
+    width: 350px;
+    height: 38px;
+    border: 1px solid #222222;
+    padding-left: 10px;
+    margin-top: 68px;
+}
+
+.input-senha-content-page {
+    width: 350px;
+    height: 38px;
+    border: 1px solid #222222;
+    padding-left: 10px;
+    margin-top: 30px;
+}
+
+.input-email-content-page:focus,
+.input-senha-content-page:focus {
+    outline: 1px solid #222222;
+}
+
+.txt-esqueceuSenha-content-page {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #222222;
+    padding-left: 12px;
+    padding-top: 10px;
+}
+
+.txt-esqueceuSenha-content-page a {
+    color: #222222;
+    text-decoration: none;
+}
+
+.btn-login-content-page {
+    width: 280px;
+    margin: 0 auto;
+    height: 40px;
+    background-color: #DE7820;
+    border: none;
+    border-radius: 5px;
+    color: #F7FAFF;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 40px;
+    cursor: pointer;
+}
+
+.txt-cadastrase-content-page {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    color: #222222;
+    padding-left: 38px;
+    padding-top: 10px;
+}
+
+.txt-cadastrase-content-page a {
+    color: #222222;
+    text-decoration: none;
+}
+.campoConfig {
+    display: none;
+    position: absolute;
+    background-color: #FFFFFF;
+    font-family: Hind Mysuru, sans-serif;
+    height: 300px;
+    margin-left: 10px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: .5s ease-in-out; 
+}
+.campoConfig ul{
+    list-style: none;
+}
+.itemTextConfig, .textModoIluminacao, .textAcessibilidade{
+    color: #000000;
+
+}
+.itemTextConfig, .textModoIluminacao{
+    margin-bottom: 10px;
+}
+.textAcessibilidade{
+    margin-top: 10px;
+}
+.itemModoIluminacao, .itemConfig1, .itemConfig2, .itemConfig3, .itemConfig4 {
+    background-color: #DE7820;
+    color: #FFFFFF;
+}
+.itemConfig1, .itemConfig2, .itemConfig3, .itemConfig4{
+    height: 30px;
+    margin-top: 10px;
+    border-radius: 5px;
+    align-content: center;
+    padding-left: 5px;
+}
+.ativo {
+    display: block;
+    transition: .5s ease-in-out;    
+}
+.btnFecharMenu {
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #222222;
+}
+.itemModoIluminacao {
+    border-radius: 5px;
+}
+.itemModoIluminacao select {
+    width: 100%;
+    height: 30px;
+    background-color: #DE7820;
+    color: #FFFFFF;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #DE7820;
+}
+.itemModoIluminacao select:focus {
+    outline: none;
+}
+.btnFecharMenu:hover {
+    color: #DE7820;
+}
+#resultadoLogin {
+    position: absolute;
+    margin-top: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #030303;
+}
+/* LISTA DIÁRIA DE ALUNOS - mantém o padrão visual do painel */
+.secao-registros-dia {
+    width: 90.5%;
+    padding-top: 8px;
+    background: #f7faff;
+    margin-top: 20px;
+    border-radius: 6px;
+    padding: 15px;
+    margin-left: 4.5%;
+}
+
+.cabecalho-registros {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cabecalho-registros p {
+    color: #666;
+    font-size: 13px;
+}
+
+.contador-registros {
+    background: #edf2fb;
+    color: #1a428a;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.lista-registros-dia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.item-registro-dia {
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    padding: 12px;
+    background: #fff;
+}
+
+.resumo-registro {
+    display: grid;
+    grid-template-columns: minmax(130px, 1fr) minmax(150px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.identificacao-registro,
+.horarios-registro,
+.detalhes-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.nome-registro {
+    color: #333;
+    font-weight: bold;
+}
+
+.detalhe-registro,
+.horarios-registro,
+.detalhes-registro {
+    color: #666;
+    font-size: 13px;
+}
+
+.btn-exibir-registro {
+    background: #d86d23;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-exibir-registro:hover {
+    background: #bd5b19;
+}
+
+.detalhes-registro {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.lista-vazia {
+    color: #777;
+    padding: 15px 0;
+    text-align: center;
+}
+
+@media (max-width: 650px) {
+    .resumo-registro {
+        grid-template-columns: 1fr auto;
+    }
+    .horarios-registro {
+        grid-column: 1 / -1;
+    }
+}
+
+
+/* Decisão manual do segurança */
+#btnLiberar {
+    background-color: #16803c;
+}
+
+#btnLiberar:hover:not(:disabled) {
+    background-color: #11652f;
+}
+
+#btnNegar {
+    background-color: #b42318;
+}
+
+#btnNegar:hover:not(:disabled) {
+    background-color: #8f1c13;
+}
+
+#btnLiberar:disabled,
+#btnNegar:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.detalhes-registro > span {
+    display: block;
+    padding: 4px 0;
+}
