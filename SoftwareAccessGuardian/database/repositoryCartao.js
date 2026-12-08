@@ -1,5 +1,9 @@
 const pool = require('./connection.js');
 
+// Horário global de funcionamento da escola.
+const HORARIO_ABERTURA_ESCOLA = '05:00:00';
+const HORARIO_FECHAMENTO_ESCOLA = '05:45:00';
+
 function dataHoraLocal() {
     const agora = new Date();
     const pad = (n) => String(n).padStart(2, '0');
@@ -67,23 +71,7 @@ async function validarIdentificacao(uid) {
         };
     }
 
-    const horarioEntrada = String(aluno.horarioEntrada).slice(0, 8);
-
-    const agoraSegundos = horaParaSegundos(agora.hora);
-    const entradaSegundos = horaParaSegundos(horarioEntrada);
-
-    const atrasoSegundos = agoraSegundos - entradaSegundos;
-
-    if (atrasoSegundos >= 50 * 60) {
-        return {
-            sucesso: false,
-            aluno,
-            motivo: 'Acesso negado: aluno chegou 50 minutos ou mais após o horário de entrada.',
-            situacao: 'ATRASO EXCEDIDO'
-        };
-    }
-
-    // Consultar registro do aluno no dia.
+    // Consultar o registro antes de decidir se o cartão representa entrada ou saída.
     const [registros] = await pool.query(`
         SELECT idRegistroAcesso, horaEntrada, horaSaida
         FROM registroAcesso
@@ -95,8 +83,39 @@ async function validarIdentificacao(uid) {
     const registro = registros[0];
 
 
-    // Primeira identificação: possível entrada.
+    // Sem registro no dia: é uma tentativa de ENTRADA.
     if (!registro) {
+        // A escola fechada bloqueia novas entradas, mas não bloqueia saídas.
+        if (agora.hora < HORARIO_ABERTURA_ESCOLA) {
+            return {
+                sucesso: false,
+                aluno,
+                motivo: `Entrada não permitida. A escola abre às ${HORARIO_ABERTURA_ESCOLA.slice(0, 5)}.`,
+                horarioPermitido: HORARIO_ABERTURA_ESCOLA.slice(0, 5)
+            };
+        }
+
+        if (agora.hora >= HORARIO_FECHAMENTO_ESCOLA) {
+            return {
+                sucesso: false,
+                aluno,
+                motivo: `Entrada não permitida. A escola fecha às ${HORARIO_FECHAMENTO_ESCOLA.slice(0, 5)}.`,
+                horarioPermitido: HORARIO_FECHAMENTO_ESCOLA.slice(0, 5)
+            };
+        }
+
+        // O limite de 50 minutos vale somente para a primeira entrada do dia.
+        const horarioEntrada = String(aluno.horarioEntrada).slice(0, 8);
+        const atrasoSegundos = horaParaSegundos(agora.hora) - horaParaSegundos(horarioEntrada);
+        if (atrasoSegundos >= 50 * 60) {
+            return {
+                sucesso: false,
+                aluno,
+                motivo: 'Acesso negado: aluno chegou 50 minutos ou mais após o horário de entrada.',
+                situacao: 'ATRASO EXCEDIDO'
+            };
+        }
+
         const horarioSaidaTurma = String(aluno.horarioSaida).slice(0, 8);
 
         if (agora.hora >= horarioSaidaTurma) {
@@ -208,22 +227,7 @@ async function processarIdentificacao(uid) {
             };
         }
 
-        // Atraso máximo de 50 minutos, igual à validação inicial.
-        const atrasoSegundos =
-            horaParaSegundos(agora.hora) -
-            horaParaSegundos(aluno.horarioEntrada);
-
-        if (atrasoSegundos >= 50 * 60) {
-            await conexao.rollback();
-            return {
-                sucesso: false,
-                aluno,
-                motivo: 'Acesso negado: aluno chegou 50 minutos ou mais após o horário de entrada.',
-                situacao: 'ATRASO EXCEDIDO'
-            };
-        }
-
-        // Busca o registro do aluno na data local atual.
+        // Busca o registro antes de classificar a leitura como entrada ou saída.
         const [registros] = await conexao.query(`
             SELECT
                 idRegistroAcesso,
@@ -241,8 +245,45 @@ async function processarIdentificacao(uid) {
         const registro = registros[0];
         const horarioSaidaTurma = String(aluno.horarioSaida).slice(0, 8);
 
-        // Primeira identificação do dia: registrar entrada.
+        // Sem registro no dia: esta leitura representa uma nova ENTRADA.
         if (!registro) {
+            // Bloqueia entrada antes da abertura e a partir do fechamento.
+            // Esta regra não é aplicada no fluxo de saída abaixo.
+            if (agora.hora < HORARIO_ABERTURA_ESCOLA) {
+                await conexao.rollback();
+                return {
+                    sucesso: false,
+                    aluno,
+                    motivo: `Entrada não permitida. A escola abre às ${HORARIO_ABERTURA_ESCOLA.slice(0, 5)}.`,
+                    horarioPermitido: HORARIO_ABERTURA_ESCOLA.slice(0, 5)
+                };
+            }
+
+            if (agora.hora >= HORARIO_FECHAMENTO_ESCOLA) {
+                await conexao.rollback();
+                return {
+                    sucesso: false,
+                    aluno,
+                    motivo: `Entrada não permitida. A escola fecha às ${HORARIO_FECHAMENTO_ESCOLA.slice(0, 5)}.`,
+                    horarioPermitido: HORARIO_FECHAMENTO_ESCOLA.slice(0, 5)
+                };
+            }
+
+            // O limite de atraso só se aplica à primeira entrada do dia.
+            const atrasoSegundos =
+                horaParaSegundos(agora.hora) -
+                horaParaSegundos(aluno.horarioEntrada);
+
+            if (atrasoSegundos >= 50 * 60) {
+                await conexao.rollback();
+                return {
+                    sucesso: false,
+                    aluno,
+                    motivo: 'Acesso negado: aluno chegou 50 minutos ou mais após o horário de entrada.',
+                    situacao: 'ATRASO EXCEDIDO'
+                };
+            }
+
             if (agora.hora >= horarioSaidaTurma) {
                 await conexao.rollback();
                 return {
